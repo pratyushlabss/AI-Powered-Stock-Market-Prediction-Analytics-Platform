@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+env/
+.env
+
+# ML artifacts
+backend/ml/saved_models/*.pt
+backend/ml/saved_models/*.pkl
+model-training/saved_models/*.pt
+model-training/saved_models/*.pkl
+*.ckpt
+
+# Vector DB
+chromadb/
+*.chroma
+
+# Node
+node_modules/
+.next/
+.turbo/
+out/
+dist/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# RAG knowledge base (large files committed separately)
+rag-knowledge-base/annual-reports/*.pdf
+rag-knowledge-base/market-research/*.pdf
+rag-knowledge-base/financial-textbooks/*.pdf
+
+# Data dumps
+*.csv
+*.parquet
+*.feather
+data_cache/

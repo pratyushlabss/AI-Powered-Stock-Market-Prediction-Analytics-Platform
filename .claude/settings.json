@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s \"http://localhost:8000/api/stocks/quote/AAPL\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'Price: \\\\${d[\\\\\"price\\\\\"]} Change: {d[\\\\\"change_pct\\\\\"]:+.2f}%'\\)\")",
+      "Bash(curl -s \"http://localhost:8000/api/stocks/quote/RELIANCE.NS\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'Price: ₹{d[\\\\\"price\\\\\"]} Change: {d[\\\\\"change_pct\\\\\"]:+.2f}%'\\)\")",
+      "Bash(curl -s http://localhost:3000 -o /dev/null -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'AAPL: \\\\${d[\\\\\"price\\\\\"]} Change: {d[\\\\\"change_pct\\\\\"]:+.2f}% Source: yfinance'\\)\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/chat/ -H 'Content-Type: application/json' -d '{\"message\": \"What is a moving average?\"}' --max-time 30)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\('response',''\\)[:200]\\)\")",
+      "Bash(python3 -c \"import sys,json; [print\\(m['name'], m['size']//1024//1024, 'MB'\\) for m in json.load\\(sys.stdin\\)['models']]\")"
+    ]
+  }
+}

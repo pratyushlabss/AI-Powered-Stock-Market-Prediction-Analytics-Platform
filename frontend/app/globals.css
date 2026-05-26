@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0B0F19;
+  --foreground: #F9FAFB;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+
+/* Chart container */
+.chart-container {
+  @apply w-full rounded-lg overflow-hidden;
+}
+
+/* Signal badges */
+.badge-buy  { @apply bg-up/10 text-up border border-up/30; }
+.badge-sell { @apply bg-down/10 text-down border border-down/30; }
+.badge-hold { @apply bg-neutral/10 text-neutral border border-neutral/30; }
