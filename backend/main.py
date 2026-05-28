@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routes import stocks, predict, sentiment, portfolio, backtest, alerts, chat, rag, intraday
+from api.routes import stocks, predict, sentiment, portfolio, backtest, alerts, chat, rag, intraday, analytics
 from api.websockets import price_stream, alert_stream
 from data.storage.database import init_db
 from config import settings
@@ -38,6 +38,7 @@ app.include_router(alerts.router,    prefix="/api/alerts",    tags=["alerts"])
 app.include_router(chat.router,      prefix="/api/chat",      tags=["chat"])
 app.include_router(rag.router,       prefix="/api/rag",       tags=["rag"])
 app.include_router(intraday.router,  prefix="/api/intraday",  tags=["intraday"])
+app.include_router(analytics.router, prefix="/api/analytics", tags=["analytics"])
 
 app.include_router(price_stream.router,  prefix="/ws", tags=["websocket"])
 app.include_router(alert_stream.router,  prefix="/ws", tags=["websocket"])

@@ -1,65 +1,48 @@
-# ─── Web framework ─────────────────────────────────────────────────────────────
+# ── Web framework ──────────────────────────────────────────────────────────────
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
 websockets==12.0
 python-multipart==0.0.9
 httpx==0.27.2
 
-# ─── Database ──────────────────────────────────────────────────────────────────
+# ── Database ───────────────────────────────────────────────────────────────────
 sqlalchemy[asyncio]==2.0.35
 asyncpg==0.29.0
 alembic==1.13.3
-psycopg2-binary==2.9.9
 
-# ─── Cache / Queue ─────────────────────────────────────────────────────────────
+# ── Cache (Redis optional — app falls back to memory if not set) ───────────────
 redis==5.1.1
-celery==5.4.0
-celery[redis]==5.4.0
 
-# ─── LLM / AI ──────────────────────────────────────────────────────────────────
-anthropic==0.34.2
+# ── LLM (Ollama — local, always free) ─────────────────────────────────────────
 langchain==0.3.1
-langchain-anthropic==0.2.1
-langchain-community==0.3.1
-langchain-huggingface==0.1.0
-ollama==0.3.3
+langchain-community==0.3.1     # includes OllamaLLM for RAG chain
 
-# ─── Vector DB ─────────────────────────────────────────────────────────────────
+# ── Vector DB / RAG ────────────────────────────────────────────────────────────
 chromadb==0.5.11
-sentence-transformers==3.1.1
+sentence-transformers==3.1.1   # all-MiniLM-L6-v2 for embeddings (~100 MB)
 
-# ─── ML / Deep Learning ────────────────────────────────────────────────────────
-torch==2.4.1          # MPS support for M4 Mac
+# ── ML / Deep Learning (local training only, skip on cloud) ────────────────────
+torch==2.4.1
 torchvision==0.19.1
 numpy==1.26.4
 scikit-learn==1.5.2
 xgboost==2.1.1
-lightgbm==4.5.0
 
-# ─── Transformers / NLP ────────────────────────────────────────────────────────
+# ── NLP (FinBERT sentiment) ────────────────────────────────────────────────────
 transformers==4.45.1
-datasets==3.0.1
 
-# ─── Data / Finance ────────────────────────────────────────────────────────────
+# ── Data / Finance (all free, no API key) ─────────────────────────────────────
 pandas==2.2.3
 pandas-ta==0.3.14b
-yfinance==0.2.44
-polygon-api-client==1.14.2
-smartapi-python==1.4.2    # Angel One
-fredapi==0.5.2
-praw==7.7.1               # Reddit
+yfinance==0.2.44               # US + India data, unlimited, free
+fredapi==0.5.2                 # Macro data — free key at fred.stlouisfed.org
+praw==7.7.1                    # Reddit — free app
 
-# ─── Time-series forecasting ───────────────────────────────────────────────────
-prophet==1.1.5
-neuralprophet==0.9.4
-
-# ─── Utilities ─────────────────────────────────────────────────────────────────
+# ── Utilities ──────────────────────────────────────────────────────────────────
 python-dotenv==1.0.1
 pydantic==2.9.2
 pydantic-settings==2.5.2
 aiohttp==3.10.8
 beautifulsoup4==4.12.3
-pyotp==2.9.0              # TOTP for Angel One auth
-
-# ─── Monitoring / Logging ──────────────────────────────────────────────────────
+pyotp==2.9.0
 structlog==24.4.0

@@ -91,6 +91,14 @@ export const api = {
       body: JSON.stringify({ question, ticker, market_data, ml_prediction }),
     }),
 
+  // ── Analytics ────────────────────────────────────────────────────────────────
+  analyticsFeardGreed:      () => request("/api/analytics/fear-greed"),
+  analyticsSectors:         () => request("/api/analytics/sector-performance"),
+  analyticsMacro:           () => request("/api/analytics/macro-snapshot"),
+  analyticsHeatmap:         () => request("/api/analytics/market-heatmap"),
+  analyticsMonteCarlo:      (ticker: string, days = 30, sims = 500) =>
+    request(`/api/analytics/monte-carlo/${ticker}?days=${days}&sims=${sims}`),
+
   // ── Intraday ─────────────────────────────────────────────────────────────────
   intradayMarketStatus: () =>
     request("/api/intraday/market-status"),

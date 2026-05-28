@@ -69,7 +69,7 @@ export default function Watchlist() {
         </thead>
         <tbody>
           {tickers.map((ticker) => {
-            const q = quotes?.find((q: any) => q.ticker === ticker);
+            const q = (quotes as any[])?.find((q: any) => q.ticker === ticker);
             const isPos = (q?.change_pct ?? 0) >= 0;
             return (
               <tr

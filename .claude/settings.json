@@ -10,7 +10,21 @@
       "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'AAPL: \\\\${d[\\\\\"price\\\\\"]} Change: {d[\\\\\"change_pct\\\\\"]:+.2f}% Source: yfinance'\\)\")",
       "Bash(curl -s -X POST http://localhost:8000/api/chat/ -H 'Content-Type: application/json' -d '{\"message\": \"What is a moving average?\"}' --max-time 30)",
       "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\('response',''\\)[:200]\\)\")",
-      "Bash(python3 -c \"import sys,json; [print\\(m['name'], m['size']//1024//1024, 'MB'\\) for m in json.load\\(sys.stdin\\)['models']]\")"
+      "Bash(python3 -c \"import sys,json; [print\\(m['name'], m['size']//1024//1024, 'MB'\\) for m in json.load\\(sys.stdin\\)['models']]\")",
+      "Bash(/opt/homebrew/bin/uv --version)",
+      "Bash(curl -s http://localhost:8000/api/analytics/fear-greed)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f' Score: {d[\\\\\"score\\\\\"]} Label: {d[\\\\\"label\\\\\"]} VIX: {d[\\\\\"vix\\\\\"]}'\\)\")",
+      "Bash(curl -s http://localhost:8000/api/analytics/sector-performance)",
+      "Bash(python3 -c ' *)",
+      "Bash(wait)",
+      "Bash(curl -s http://localhost:8000/api/analytics/macro-snapshot)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/dashboard)",
+      "Bash(curl -s http://localhost:3000/dashboard)",
+      "Bash(curl -s http://localhost:8000/openapi.json)",
+      "Bash(npx tsc *)",
+      "Bash(curl -s \"http://localhost:8000/api/sentiment/AAPL/news\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); arts=d.get\\('articles',[]\\); print\\('articles:', len\\(arts\\)\\); print\\('first:', arts[0]['headline'][:70] if arts else 'none'\\)\")"
     ]
   }
 }

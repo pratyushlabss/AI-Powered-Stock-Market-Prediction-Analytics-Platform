@@ -9,7 +9,8 @@ interface Props { ticker: string }
 const fetcher = (ticker: string) => api.getSentiment(ticker);
 
 export default function SentimentPanel({ ticker }: Props) {
-  const { data, isLoading } = useSWR(["sentiment", ticker], () => fetcher(ticker), { refreshInterval: 60_000 });
+  const { data: rawData, isLoading } = useSWR(["sentiment", ticker], () => fetcher(ticker), { refreshInterval: 60_000 });
+  const data = rawData as any;
 
   if (isLoading) return (
     <div className="bg-surface-1 rounded-xl p-5 animate-pulse space-y-3">
@@ -17,11 +18,12 @@ export default function SentimentPanel({ ticker }: Props) {
     </div>
   );
 
-  const labelColor = {
+  const labelColorMap: Record<string, string> = {
     BULLISH: "text-up",
     BEARISH: "text-down",
     NEUTRAL: "text-neutral",
-  }[data?.label ?? "NEUTRAL"] ?? "text-neutral";
+  };
+  const labelColor = labelColorMap[data?.label ?? "NEUTRAL"] ?? "text-neutral";
 
   const scorePct = data ? (((data.overall_score ?? 0) + 1) / 2) * 100 : 50;
 

@@ -20,11 +20,12 @@ export default function AISignalPanel({ ticker }: Props) {
 
   const { signal, direction, confidence, component_scores, current_price, price_target, stop_loss, risk_reward } = prediction;
 
-  const signalConfig = {
-    BUY:  { color: "text-up",      bg: "bg-up/10 border-up/30",      Icon: TrendingUp  },
-    SELL: { color: "text-down",    bg: "bg-down/10 border-down/30",  Icon: TrendingDown },
+  const signalMap: Record<string, { color: string; bg: string; Icon: typeof TrendingUp }> = {
+    BUY:  { color: "text-up",      bg: "bg-up/10 border-up/30",           Icon: TrendingUp  },
+    SELL: { color: "text-down",    bg: "bg-down/10 border-down/30",       Icon: TrendingDown },
     HOLD: { color: "text-neutral", bg: "bg-neutral/10 border-neutral/30", Icon: Minus },
-  }[signal] ?? { color: "text-gray-400", bg: "bg-surface-2 border-surface-2", Icon: Minus };
+  };
+  const signalConfig = signalMap[signal] ?? { color: "text-gray-400", bg: "bg-surface-2 border-surface-2", Icon: Minus };
 
   return (
     <div className="bg-surface-1 rounded-xl p-5 space-y-4">

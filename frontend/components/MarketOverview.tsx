@@ -15,7 +15,7 @@ export default function MarketOverview() {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      {(data ?? INDICES.map((t) => ({ ticker: t, price: null, change_pct: null }))).map((q: any) => {
+      {((data as any[]) ?? INDICES.map((t) => ({ ticker: t, price: null, change_pct: null }))).map((q: any) => {
         const label = LABELS[q.ticker] ?? q.ticker;
         const isPos = (q.change_pct ?? 0) >= 0;
         return (

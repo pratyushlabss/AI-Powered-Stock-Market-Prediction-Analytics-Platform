@@ -1,0 +1,49 @@
+# Render free-tier deployment — backend API only.
+# AI inference is served by local Ollama exposed via Cloudflare Tunnel.
+# See DEPLOYMENT.md for the full setup walkthrough.
+
+services:
+  - type: web
+    name: alphaai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt --no-cache-dir
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free                     # 512 MB RAM, sleeps after 15 min inactivity
+
+    envVars:
+      # ── LLM — point to your Cloudflare Tunnel (see DEPLOYMENT.md step 3) ──
+      - key: OLLAMA_BASE_URL
+        value: https://REPLACE-WITH-YOUR-TUNNEL.trycloudflare.com
+
+      - key: OLLAMA_MODEL
+        value: llama3.2
+
+      # ── Database — Neon free PostgreSQL (see DEPLOYMENT.md step 4) ─────────
+      - key: DATABASE_URL
+        sync: false                # fill via Render dashboard — contains password
+
+      # ── Cache — leave empty, app uses memory cache ────────────────────────
+      - key: REDIS_URL
+        value: ""
+
+      # ── App ────────────────────────────────────────────────────────────────
+      - key: SECRET_KEY
+        generateValue: true        # Render generates a random value automatically
+
+      - key: ENVIRONMENT
+        value: production
+
+      # ── CORS — add your Vercel URL after deploying the frontend ───────────
+      - key: CORS_ORIGINS
+        value: '["https://REPLACE-WITH-YOUR-APP.vercel.app"]'
+
+      # ── Optional free data enrichment ────────────────────────────────────
+      - key: FRED_API_KEY
+        value: ""
+
+      - key: REDDIT_CLIENT_ID
+        value: ""
+
+      - key: REDDIT_CLIENT_SECRET
+        value: ""

@@ -10,7 +10,7 @@ export async function getUsdToInr(): Promise<number> {
     const data = await res.json();
     cachedRate = data.rates.INR ?? 84;
     fetchedAt = Date.now();
-    return cachedRate;
+    return cachedRate as number;
   } catch {
     return 84; // fallback
   }

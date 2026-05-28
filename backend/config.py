@@ -3,38 +3,34 @@ from typing import List
 
 
 class Settings(BaseSettings):
-    # LLM
-    use_ollama: bool = True
+    # ── LLM (Ollama — always free) ─────────────────────────────────────────
+    # For local dev: OLLAMA_BASE_URL=http://localhost:11434
+    # For production: set to your Cloudflare Tunnel URL
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "llama3.2"
-    anthropic_api_key: str = ""
-    claude_model: str = "claude-sonnet-4-6"
+    ollama_model:    str = "llama3.2"
 
-    # US data
-    polygon_api_key: str = ""
-    finnhub_api_key: str = ""
-
-    # Indian data
-    angel_api_key: str = ""
-    angel_client_id: str = ""
-    angel_password: str = ""
-    angel_totp_secret: str = ""
-
-    # Macro
+    # ── Free data sources ──────────────────────────────────────────────────
+    # yfinance: no key needed
+    # FRED (macroeconomic data) — free at fred.stlouisfed.org/docs/api/api_key.html
     fred_api_key: str = ""
 
-    # Social
-    reddit_client_id: str = ""
+    # Reddit PRAW — free app at reddit.com/prefs/apps
+    reddit_client_id:     str = ""
     reddit_client_secret: str = ""
-    reddit_user_agent: str = "AlphaAIQuant/1.0"
+    reddit_user_agent:    str = "AlphaAIQuant/1.0"
 
-    # DB
+    # ── Database ───────────────────────────────────────────────────────────
+    # Local dev:   postgresql+asyncpg://user:@localhost:5432/alphaai
+    # Production:  postgresql+asyncpg://...@ep-xyz.neon.tech/alphaai?ssl=require
     database_url: str = "postgresql+asyncpg://alphaai:password@localhost:5432/alphaai"
-    redis_url: str = "redis://localhost:6379/0"
 
-    # App
-    secret_key: str = "change-me"
-    environment: str = "development"
+    # Redis — OPTIONAL. Leave empty to use built-in memory cache.
+    # Upstash free tier: rediss://default:...@...upstash.io:6379
+    redis_url: str = ""
+
+    # ── App ────────────────────────────────────────────────────────────────
+    secret_key:   str       = "change-me-in-production"
+    environment:  str       = "development"
     cors_origins: List[str] = ["http://localhost:3000"]
 
     class Config:
